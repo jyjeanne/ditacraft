@@ -1,4 +1,4 @@
-# Graph Report - .  (2026-12-01)
+# Graph Report - .  (2026-12-02)
 
 ## Corpus Check
 - Large corpus: 3463 files · ~1,224,476 words. Semantic extraction will be expensive (many Claude tokens). Consider running on a subfolder, or use --no-semantic to run AST-only.
@@ -14,11 +14,11 @@
 - Requested: auto
 - Resolved: committed (source: default-auto)
 - Included files: 3463 · Candidates: 4062
-- Excluded: 0 untracked · 41082 ignored · 34 sensitive · 0 missing committed
+- Excluded: 0 untracked · 41119 ignored · 34 sensitive · 0 missing committed
 - Recommendation: Use --scope all or graphify.yaml inputs.corpus for a knowledge-base folder.
 
 ## Graph Freshness
-- Built from Git commit: `dfbf8fe`
+- Built from Git commit: `3e2df18`
 - Compare this hash to `git rev-parse HEAD` before trusting freshness-sensitive graph output.
 ## God Nodes (most connected - your core abstractions)
 1. `KeySpaceService` - 92 edges
@@ -56,7 +56,7 @@ Nodes (86): RFC-6570, BuildContextSnapshotParams, ContextSnapshotResult, Fragmen
 
 ### Community 2 - "Community 2"
 Cohesion: 0.03
-Nodes (39): main, dfbf8fe [npm]: bump the production-dependencies group with 2 updates, fs, path, vscode, enumerateAttributes(), GetSubjectSchemeAttributesParams, GetSubjectSchemeAttributesResult (+31 more)
+Nodes (39): main, 3e2df18 fix: update vulnerable transitive dependencies, fs, path, vscode, enumerateAttributes(), GetSubjectSchemeAttributesParams, GetSubjectSchemeAttributesResult (+31 more)
 
 ### Community 3 - "Community 3"
 Cohesion: 0.05
