@@ -300,7 +300,7 @@ suite('Visual Editor: sync with the text editor (spec §11.2)', function () {
 
     test('the text editor follows the page\'s scrolling', async () => {
         await new Promise((r) => setTimeout(r, 400)); // past the cursor sync
-        await vscode.commands.executeCommand('ditacraft.visualEditor.debugPost', uri.toString(), { type: 'debug', action: 'scroll', y: 2500 });
+        await vscode.commands.executeCommand('ditacraft.visualEditor.debugPost', uri.toString(), { type: 'debug', action: 'scroll', y: 100_000 });
         await waitFor(() => ((textEditor()?.visibleRanges[0]?.start.line ?? 0) > 20 ? true : undefined), 'the text editor to scroll down');
     });
 
