@@ -15,6 +15,9 @@ import { DitavalConditionEditorPanel } from '../../providers/ditavalConditionEdi
 
 suite('DITAVAL Condition Editor Panel Test Suite', () => {
     const fixturesPath = path.join(__dirname, '..', '..', '..', 'src', 'test', 'fixtures');
+    const hasPanel = () => vscode.window.tabGroups.all.some(group => group.tabs.some(
+        tab => tab.input instanceof vscode.TabInputWebview && tab.input.viewType === DitavalConditionEditorPanel.viewType
+    ));
 
     suiteSetup(async () => {
         const extension = vscode.extensions.getExtension('JeremyJeanne.ditacraft');
@@ -63,7 +66,7 @@ suite('DITAVAL Condition Editor Panel Test Suite', () => {
             } catch (_error) {
                 assert.ok(true, 'Command handled error gracefully');
             }
-            assert.strictEqual(DitavalConditionEditorPanel.currentPanel, undefined);
+            assert.strictEqual(hasPanel(), false);
         });
     });
 
@@ -80,7 +83,7 @@ suite('DITAVAL Condition Editor Panel Test Suite', () => {
             await vscode.window.showTextDocument(doc);
 
             await vscode.commands.executeCommand('ditacraft.editDitavalConditions');
-            assert.strictEqual(DitavalConditionEditorPanel.currentPanel, undefined);
+            assert.strictEqual(hasPanel(), false);
         });
     });
 
@@ -98,10 +101,10 @@ suite('DITAVAL Condition Editor Panel Test Suite', () => {
 
             await vscode.commands.executeCommand('ditacraft.editDitavalConditions');
 
-            assert.ok(
-                DitavalConditionEditorPanel.currentPanel !== undefined,
-                'DITAVAL condition editor panel should be created'
-            );
+            for (let i = 0; i < 50 && !hasPanel(); i++) {
+                await new Promise(resolve => setTimeout(resolve, 100));
+            }
+            assert.ok(hasPanel(), 'DITAVAL condition editor panel should be created');
         });
 
         test('Should accept a Uri argument directly (context-menu invocation)', async function() {
@@ -112,8 +115,11 @@ suite('DITAVAL Condition Editor Panel Test Suite', () => {
                 return;
             }
 
-            DitavalConditionEditorPanel.createOrShow(ditavalPath);
-            assert.ok(DitavalConditionEditorPanel.currentPanel !== undefined);
+            await vscode.commands.executeCommand('ditacraft.editDitavalConditions', vscode.Uri.file(ditavalPath));
+            for (let i = 0; i < 50 && !hasPanel(); i++) {
+                await new Promise(resolve => setTimeout(resolve, 100));
+            }
+            assert.ok(hasPanel());
         });
 
         test('Reusing createOrShow for a second file should reuse the singleton panel', async function() {
