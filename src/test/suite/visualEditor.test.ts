@@ -243,7 +243,7 @@ suite('Visual Editor: sync with the text editor (spec §11.2)', function () {
         '    <ul>',
         '      <li>An item to find.</li>',
         '    </ul>',
-        ...Array.from({ length: 80 }, (_, k) => `    <p>Filler paragraph number ${k + 1}, long enough to fill a line of the page.</p>`),
+        ...Array.from({ length: 400 }, (_, k) => `    <p>Filler paragraph number ${k + 1}, long enough to fill a line of the page.</p>`),
         '    <p>Last paragraph.</p>',
         '  </body>',
         '</topic>',
@@ -299,9 +299,19 @@ suite('Visual Editor: sync with the text editor (spec §11.2)', function () {
     });
 
     test('the text editor follows the page\'s scrolling', async () => {
-        await new Promise((r) => setTimeout(r, 400)); // past the cursor sync
-        await vscode.commands.executeCommand('ditacraft.visualEditor.debugPost', uri.toString(), { type: 'debug', action: 'scroll', y: 100_000 });
-        await waitFor(() => ((textEditor()?.visibleRanges[0]?.start.line ?? 0) > 20 ? true : undefined), 'the text editor to scroll down');
+        const editor = textEditor();
+        assert.ok(editor && editor.visibleRanges[0] && editor.visibleRanges[0].start.line <= 20, 'text editor starts near the top');
+        for (let i = 0; i < 10; i++) {
+            await new Promise((r) => setTimeout(r, 700)); // past cursor sync and scroll echo suppression
+            await vscode.commands.executeCommand('ditacraft.visualEditor.debugPost', uri.toString(), {
+                type: 'debug', action: 'scroll', fraction: i % 2 === 0 ? 0.6 : 0.7,
+            });
+            await new Promise((r) => setTimeout(r, 700));
+            if ((textEditor()?.visibleRanges[0]?.start.line ?? 0) > 20) {
+                return;
+            }
+        }
+        assert.fail('Timed out waiting for the text editor to scroll down');
     });
 
     test('Open Source reopens the text at the page cursor', async () => {

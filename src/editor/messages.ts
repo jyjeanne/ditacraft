@@ -109,6 +109,7 @@ export type HostToEditor =
     | { type: 'debug'; action: 'undo' }
     | { type: 'debug'; action: 'reuse'; index: number; reuse: ReuseAction }
     | { type: 'debug'; action: 'scroll'; y: number }
+    | { type: 'debug'; action: 'scroll'; fraction: number }
     | { type: 'debug'; action: 'menu'; search: string; select?: boolean; id: string }
     | { type: 'debug'; action: 'pasteImage'; search: string; data: string; mime: string }
     | { type: 'debug'; action: 'quickFix'; search: string; title: string }

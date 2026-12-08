@@ -2117,7 +2117,8 @@ function debug(message: Extract<HostToEditor, { type: 'debug' }>): void {
         return;
     }
     if (message.action === 'scroll') {
-        window.scrollTo(0, message.y); // as the user scrolling
+        const y = 'y' in message ? message.y : (document.documentElement.scrollHeight - window.innerHeight) * message.fraction;
+        window.scrollTo(0, y); // as the user scrolling
         return;
     }
     if (message.action === 'cell') {
