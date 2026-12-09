@@ -15,12 +15,9 @@ import { DitavalConditionEditorPanel } from '../../providers/ditavalConditionEdi
 
 suite('DITAVAL Condition Editor Panel Test Suite', () => {
     const fixturesPath = path.join(__dirname, '..', '..', '..', 'src', 'test', 'fixtures');
-    const hasPanel = () => vscode.window.tabGroups.all.some(group => group.tabs.some(tab => {
-        const input = tab.input;
-        return input !== null && typeof input === 'object'
-            && 'viewType' in input
-            && input.viewType === DitavalConditionEditorPanel.viewType;
-    }));
+    const hasPanel = () => vscode.window.tabGroups.all.some(group => group.tabs.some(
+        tab => tab.label === 'Conditions: sample.ditaval'
+    ));
 
     suiteSetup(async () => {
         const extension = vscode.extensions.getExtension('JeremyJeanne.ditacraft');
