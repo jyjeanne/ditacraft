@@ -18,6 +18,13 @@ suite('DITAVAL Condition Editor Panel Test Suite', () => {
     const hasPanel = () => vscode.window.tabGroups.all.some(group => group.tabs.some(
         tab => tab.label === 'Conditions: sample.ditaval'
     ));
+    const showActiveDocument = async (doc: vscode.TextDocument) => {
+        await vscode.window.showTextDocument(doc, vscode.ViewColumn.One);
+        for (let i = 0; i < 50 && vscode.window.activeTextEditor?.document.uri.toString() !== doc.uri.toString(); i++) {
+            await new Promise(resolve => setTimeout(resolve, 100));
+        }
+        assert.strictEqual(vscode.window.activeTextEditor?.document.uri.toString(), doc.uri.toString(), 'Expected the test document to be active');
+    };
 
     suiteSetup(async () => {
         const extension = vscode.extensions.getExtension('JeremyJeanne.ditacraft');
@@ -80,7 +87,7 @@ suite('DITAVAL Condition Editor Panel Test Suite', () => {
             }
 
             const doc = await vscode.workspace.openTextDocument(topicPath);
-            await vscode.window.showTextDocument(doc);
+            await showActiveDocument(doc);
 
             await vscode.commands.executeCommand('ditacraft.editDitavalConditions');
             assert.strictEqual(hasPanel(), false);
@@ -89,7 +96,7 @@ suite('DITAVAL Condition Editor Panel Test Suite', () => {
 
     suite('Panel Creation with DITAVAL File', () => {
         test('Should create panel when opening a valid .ditaval file', async function() {
-            this.timeout(10000);
+            this.timeout(15000);
             const ditavalPath = path.join(fixturesPath, 'sample.ditaval');
             if (!fs.existsSync(ditavalPath)) {
                 this.skip();
@@ -97,7 +104,7 @@ suite('DITAVAL Condition Editor Panel Test Suite', () => {
             }
 
             const doc = await vscode.workspace.openTextDocument(ditavalPath);
-            await vscode.window.showTextDocument(doc);
+            await showActiveDocument(doc);
 
             await vscode.commands.executeCommand('ditacraft.editDitavalConditions');
 
