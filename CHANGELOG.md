@@ -16,6 +16,7 @@ A maintenance release: updated dependencies. No feature or setting changes.
 
 ### Security
 - `cross-spawn` (7.1.2) and `ws` (8.23.1), which other dependencies bring in, are updated to fix known vulnerabilities.
+- `npm audit` reports no known vulnerability in the production dependencies: `fast-xml-parser` (5.12.1 in the language server), `hono`, `@hono/node-server`, `semver` and `minimatch` are updated to fixed versions.
 
 ### Development
 - Type checking runs on TypeScript 7 (`@typescript/native`), side by side with the TypeScript 6 API that `typescript-eslint` needs.
