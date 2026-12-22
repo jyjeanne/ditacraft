@@ -7,6 +7,7 @@
 import * as vscode from 'vscode';
 import * as path from 'path';
 import * as fsPromises from 'fs/promises';
+import { mayReadFile } from './workspaceTrust';
 
 /**
  * Represents a node in the DITA map hierarchy tree
@@ -100,6 +101,9 @@ export async function parseReferences(
             node.filePath = fullPath;
 
             try {
+                if (!await mayReadFile(fullPath)) {
+                    throw new Error('Outside the workspace (Restricted Mode)');
+                }
                 await fsPromises.access(fullPath);
                 node.exists = true;
             } catch {

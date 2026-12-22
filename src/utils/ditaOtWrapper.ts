@@ -13,6 +13,7 @@ import { getDitaOtOutputChannel } from './ditaOtOutputChannel';
 import { PROCESS_CONSTANTS } from './constants';
 import { configManager } from './configurationManager';
 import { substituteWorkspaceFolderVar } from './pathUtils';
+import { needsTrustMessage } from './workspaceTrust';
 import {
     DitaCommandLineTooLongError,
     DitaLaunch,
@@ -23,6 +24,9 @@ import {
 } from './ditaOtLaunch';
 
 const execFileAsync = promisify(execFile);
+
+/** DITA-OT was asked to run in Restricted Mode. */
+class WorkspaceNotTrustedError extends Error {}
 
 export interface DitaOtConfig {
     ditaOtPath: string;
@@ -283,6 +287,14 @@ export class DitaOtWrapper {
         return ditaCommand;
     }
 
+    /** How to run `dita <args>`. Every launch goes through here: none in Restricted Mode. */
+    private prepareLaunch(command: string, args: string[], env: NodeJS.ProcessEnv): DitaLaunch {
+        if (!vscode.workspace.isTrusted) {
+            throw new WorkspaceNotTrustedError(needsTrustMessage('DITA-OT'));
+        }
+        return prepareDitaLaunch(command, args, env);
+    }
+
     /**
      * Verify DITA-OT installation and get version
      *
@@ -316,7 +328,7 @@ export class DitaOtWrapper {
         try {
             const command = this.ditaOtCommand || 'dita';
             // On Windows, a batch file runs through cmd.exe, from the short path of its folder.
-            const launch = prepareDitaLaunch(command, ['--version'], process.env);
+            const launch = this.prepareLaunch(command, ['--version'], process.env);
             const { stdout } = await execFileAsync(launch.file, launch.args, { env: launch.env });
 
             const versionMatch = stdout.match(/DITA-OT version ([\d.]+)/i);
@@ -329,7 +341,7 @@ export class DitaOtWrapper {
             };
         } catch (_error) {
             logger.debug('DITA-OT verification failed', { error: _error });
-            if (_error instanceof DitaCommandLineTooLongError) {
+            if (_error instanceof DitaCommandLineTooLongError || _error instanceof WorkspaceNotTrustedError) {
                 // DITA-OT is there, but cannot run from its folder: say why instead of "not found".
                 return { installed: false, problem: _error.message };
             }
@@ -362,7 +374,7 @@ export class DitaOtWrapper {
             let child: ReturnType<typeof spawn>;
             const isWindows = process.platform === 'win32';
             try {
-                const launch: DitaLaunch = prepareDitaLaunch(command, args, env);
+                const launch: DitaLaunch = this.prepareLaunch(command, args, env);
                 child = spawn(launch.file, launch.args, { env: launch.env, detached: !isWindows });
             } catch (error: unknown) {
                 resolve({ code: null, stdout, stderr: error instanceof Error ? error.message : String(error), timedOut });
@@ -442,7 +454,7 @@ export class DitaOtWrapper {
         try {
             const command = this.ditaOtCommand || 'dita';
             // On Windows, a batch file runs through cmd.exe, from the short path of its folder.
-            const launch = prepareDitaLaunch(command, ['transtypes'], process.env);
+            const launch = this.prepareLaunch(command, ['transtypes'], process.env);
             const { stdout } = await execFileAsync(launch.file, launch.args, { env: launch.env });
 
             const transtypes = parseTranstypes(stdout);
@@ -634,7 +646,7 @@ export class DitaOtWrapper {
             // a command line too long for cmd.exe is refused here, with the reason.
             let launch: DitaLaunch;
             try {
-                launch = prepareDitaLaunch(command, args, processEnv);
+                launch = this.prepareLaunch(command, args, processEnv);
             } catch (error: unknown) {
                 const message = error instanceof Error ? error.message : String(error);
                 logger.error('DITA-OT cannot be launched', { error: message });

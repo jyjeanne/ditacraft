@@ -1,5 +1,6 @@
 import { Connection } from 'vscode-languageserver/node';
 import { RuleCategory } from './utils/types';
+import { isFileAccessRestricted } from './utils/restrictedFs';
 
 /**
  * DitaCraft LSP server settings
@@ -73,6 +74,13 @@ let globalSettings: DitaCraftSettings = defaultSettings;
 let hasConfigurationCapability = false;
 let connection: Connection;
 
+/** In Restricted Mode: no project catalog, RELAX NG schemas or custom rules (their files are not read). */
+function forTrust(settings: DitaCraftSettings): DitaCraftSettings {
+    return isFileAccessRestricted()
+        ? { ...settings, xmlCatalogPath: '', rngSchemaPath: '', customRulesFile: '' }
+        : settings;
+}
+
 export function initSettings(conn: Connection, hasConfig: boolean): void {
     connection = conn;
     hasConfigurationCapability = hasConfig;
@@ -88,14 +96,14 @@ export function updateGlobalSettings(settings: Partial<DitaCraftSettings>): void
 
 export function getDocumentSettings(resource: string): Thenable<DitaCraftSettings> {
     if (!hasConfigurationCapability) {
-        return Promise.resolve(globalSettings);
+        return Promise.resolve(forTrust(globalSettings));
     }
     let result = documentSettings.get(resource);
     if (!result) {
         result = connection.workspace.getConfiguration({
             scopeUri: resource,
             section: 'ditacraft'
-        }).then((conf: Partial<DitaCraftSettings>) => ({
+        }).then((conf: Partial<DitaCraftSettings>) => forTrust({
             ...defaultSettings,
             ...conf,
         })).catch(() => {

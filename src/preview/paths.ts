@@ -18,6 +18,14 @@ export function isInside(child: string, parent: string): boolean {
     return rel === '' || (!rel.startsWith('..') && !path.isAbsolute(rel));
 }
 
+/**
+ * `child` is inside `parent`, symbolic links resolved. The path as written is checked first: one
+ * that is outside is not looked up (on Windows, looking up `\\server\share` contacts the server).
+ */
+export async function isReallyInside(child: string, parent: string): Promise<boolean> {
+    return isInside(path.resolve(child), path.resolve(parent)) && isInside(await realPath(child), await realPath(parent));
+}
+
 /** Canonical path (symbolic links resolved); the resolved path when the file does not exist. */
 export async function realPath(file: string): Promise<string> {
     try {

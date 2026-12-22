@@ -5,7 +5,7 @@
 
 import * as fs from 'fs';
 import * as vscode from 'vscode';
-import { isInside, realPath, samePath } from './paths';
+import { isReallyInside, samePath } from './paths';
 
 /**
  * Text of a file: an open editor's (possibly unsaved) text wins over the disk. In Restricted
@@ -15,7 +15,7 @@ import { isInside, realPath, samePath } from './paths';
 export async function readWorkspaceText(filePath: string, context: vscode.Uri | undefined): Promise<string | null> {
     if (!vscode.workspace.isTrusted && context) {
         const folder = vscode.workspace.getWorkspaceFolder(context);
-        if (!folder || !isInside(await realPath(filePath), await realPath(folder.uri.fsPath))) {
+        if (!folder || !(await isReallyInside(filePath, folder.uri.fsPath))) {
             return null;
         }
     }

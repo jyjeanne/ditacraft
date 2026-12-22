@@ -9,8 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Compatible with VS Code 1.151. The minimum version is still 1.125.
 
-### Changed
-- DITA Craft now states that it needs a trusted workspace, and VS Code shows the reason. Since version 1.126, VS Code opens new folders in Restricted Mode without asking, where DITA Craft is disabled: the README explains how to enable it.
+### Added
+- DITA Craft works in Restricted Mode, where VS Code opens new folders without asking since version 1.126; until now it was disabled there. You can edit (text and visual editor), validate, navigate and preview topics. Once you trust the workspace, the rest is available without a reload.
+  - Off until then: everything that runs DITA-OT (publishing, watch mode, guide validation, preview of maps, plugins, installation) and AI.
+  - The workspace's values of the settings that hold a path, a URL or DITA-OT arguments are ignored, and no XML catalog, RELAX NG schemas, custom rules or custom CSS are used.
+  - Files are read only in the workspace folders, symbolic links included.
+
+### Security
+- In Restricted Mode, a document cannot make DITA Craft read files outside the workspace, or contact a Windows network share: neither through a reference nor through the DTD or external entities it declares.
 
 ### Fixed
 - The documentation gave VS Code 1.80 as the minimum version: it is 1.125.

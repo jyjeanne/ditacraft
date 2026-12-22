@@ -138,6 +138,10 @@ jobs:
       if: runner.os == 'Linux'
       run: npm run coverage:check
 
+    - name: Run Restricted Mode tests (Linux)
+      if: runner.os == 'Linux'
+      run: xvfb-run -a npm run test:restricted
+
     - name: Run tests (Windows)
       id: test-windows
       if: runner.os == 'Windows'
