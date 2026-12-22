@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-22T11:22:38.022Z",
+  "generatedAt": "2026-12-22T13:36:29.369Z",
   "graphPath": "/home/runner/work/ditacraft/ditacraft/.engram/graph.json",
   "maxDepth": 15,
   "includeTests": false,
@@ -2245,38 +2245,6 @@
       "warnings": []
     },
     {
-      "id": "flow:utils_ditaotwrapper_ditaotwrapper_configureotpath",
-      "name": ".configureOtPath",
-      "entryPoint": "utils_ditaotwrapper_ditaotwrapper_configureotpath",
-      "entryPointId": "utils_ditaotwrapper_ditaotwrapper_configureotpath",
-      "path": [
-        "utils_ditaotwrapper_ditaotwrapper_configureotpath",
-        "utils_ditaotwrapper_ditaotwrapper_reloadconfiguration",
-        "utils_ditaotwrapper_ditaotwrapper_verifyinstallation",
-        "utils_ditaotwrapper_ditaotwrapper_detectditaotcommand",
-        "utils_ditaotwrapper_ditaotwrapper_loadconfiguration",
-        "utils_ditaotwrapper_execfileasync",
-        "utils_ditaotwrapper_ditaotwrapper_isvalidpath"
-      ],
-      "qualifiedPath": [
-        "utils_ditaotwrapper_ditaotwrapper_configureotpath",
-        "utils_ditaotwrapper_ditaotwrapper_reloadconfiguration",
-        "utils_ditaotwrapper_ditaotwrapper_verifyinstallation",
-        "utils_ditaotwrapper_ditaotwrapper_detectditaotcommand",
-        "utils_ditaotwrapper_ditaotwrapper_loadconfiguration",
-        "utils_ditaotwrapper_execfileasync",
-        "utils_ditaotwrapper_ditaotwrapper_isvalidpath"
-      ],
-      "depth": 3,
-      "nodeCount": 7,
-      "fileCount": 1,
-      "files": [
-        "src/utils/ditaOtWrapper.ts"
-      ],
-      "criticality": 0.2157,
-      "warnings": []
-    },
-    {
       "id": "flow:editor_mapcommands_mapcommands_dropposition",
       "name": ".dropPosition",
       "entryPoint": "editor_mapcommands_mapcommands_dropposition",
@@ -3604,6 +3572,42 @@
         "src/preview/visualPreviewPanel.ts"
       ],
       "criticality": 0.2083,
+      "warnings": []
+    },
+    {
+      "id": "flow:utils_ditaotwrapper_ditaotwrapper_configureotpath",
+      "name": ".configureOtPath",
+      "entryPoint": "utils_ditaotwrapper_ditaotwrapper_configureotpath",
+      "entryPointId": "utils_ditaotwrapper_ditaotwrapper_configureotpath",
+      "path": [
+        "utils_ditaotwrapper_ditaotwrapper_configureotpath",
+        "utils_ditaotwrapper_ditaotwrapper_reloadconfiguration",
+        "utils_ditaotwrapper_ditaotwrapper_verifyinstallation",
+        "utils_ditaotwrapper_ditaotwrapper_detectditaotcommand",
+        "utils_ditaotwrapper_ditaotwrapper_loadconfiguration",
+        "utils_ditaotwrapper_ditaotwrapper_preparelaunch",
+        "utils_ditaotwrapper_execfileasync",
+        "utils_ditaotwrapper_ditaotwrapper_isvalidpath",
+        "utils_ditaotwrapper_workspacenottrustederror"
+      ],
+      "qualifiedPath": [
+        "utils_ditaotwrapper_ditaotwrapper_configureotpath",
+        "utils_ditaotwrapper_ditaotwrapper_reloadconfiguration",
+        "utils_ditaotwrapper_ditaotwrapper_verifyinstallation",
+        "utils_ditaotwrapper_ditaotwrapper_detectditaotcommand",
+        "utils_ditaotwrapper_ditaotwrapper_loadconfiguration",
+        "utils_ditaotwrapper_ditaotwrapper_preparelaunch",
+        "utils_ditaotwrapper_execfileasync",
+        "utils_ditaotwrapper_ditaotwrapper_isvalidpath",
+        "utils_ditaotwrapper_workspacenottrustederror"
+      ],
+      "depth": 3,
+      "nodeCount": 9,
+      "fileCount": 1,
+      "files": [
+        "src/utils/ditaOtWrapper.ts"
+      ],
+      "criticality": 0.2078,
       "warnings": []
     },
     {
@@ -9023,6 +9027,34 @@
       "warnings": []
     },
     {
+      "id": "flow:utils_ditaotwrapper_ditaotwrapper_getavailabletranstypes",
+      "name": ".getAvailableTranstypes",
+      "entryPoint": "utils_ditaotwrapper_ditaotwrapper_getavailabletranstypes",
+      "entryPointId": "utils_ditaotwrapper_ditaotwrapper_getavailabletranstypes",
+      "path": [
+        "utils_ditaotwrapper_ditaotwrapper_getavailabletranstypes",
+        "utils_ditaotwrapper_ditaotwrapper_preparelaunch",
+        "utils_ditaotwrapper_execfileasync",
+        "utils_ditaotwrapper_parsetranstypes",
+        "utils_ditaotwrapper_workspacenottrustederror"
+      ],
+      "qualifiedPath": [
+        "utils_ditaotwrapper_ditaotwrapper_getavailabletranstypes",
+        "utils_ditaotwrapper_ditaotwrapper_preparelaunch",
+        "utils_ditaotwrapper_execfileasync",
+        "utils_ditaotwrapper_parsetranstypes",
+        "utils_ditaotwrapper_workspacenottrustederror"
+      ],
+      "depth": 2,
+      "nodeCount": 5,
+      "fileCount": 1,
+      "files": [
+        "src/utils/ditaOtWrapper.ts"
+      ],
+      "criticality": 0.17,
+      "warnings": []
+    },
+    {
       "id": "flow:providers_diagnosticsviewprovider_diagnosticsviewprovider_getchildren",
       "name": ".getChildren",
       "entryPoint": "providers_diagnosticsviewprovider_diagnosticsviewprovider_getchildren",
@@ -10689,6 +10721,30 @@
       "warnings": []
     },
     {
+      "id": "flow:utils_restrictedfs_refusal",
+      "name": "refusal",
+      "entryPoint": "utils_restrictedfs_refusal",
+      "entryPointId": "utils_restrictedfs_refusal",
+      "path": [
+        "utils_restrictedfs_refusal",
+        "utils_restrictedfs_isfileaccessallowed",
+        "utils_restrictedfs_canonical"
+      ],
+      "qualifiedPath": [
+        "utils_restrictedfs_refusal",
+        "utils_restrictedfs_isfileaccessallowed",
+        "utils_restrictedfs_canonical"
+      ],
+      "depth": 2,
+      "nodeCount": 3,
+      "fileCount": 1,
+      "files": [
+        "server/src/utils/restrictedFs.ts"
+      ],
+      "criticality": 0.17,
+      "warnings": []
+    },
+    {
       "id": "flow:properties_main_render",
       "name": "render",
       "entryPoint": "properties_main_render",
@@ -11490,30 +11546,6 @@
       "fileCount": 1,
       "files": [
         "src/shared/editor/commands.ts"
-      ],
-      "criticality": 0.16,
-      "warnings": []
-    },
-    {
-      "id": "flow:utils_ditaotwrapper_ditaotwrapper_getavailabletranstypes",
-      "name": ".getAvailableTranstypes",
-      "entryPoint": "utils_ditaotwrapper_ditaotwrapper_getavailabletranstypes",
-      "entryPointId": "utils_ditaotwrapper_ditaotwrapper_getavailabletranstypes",
-      "path": [
-        "utils_ditaotwrapper_ditaotwrapper_getavailabletranstypes",
-        "utils_ditaotwrapper_execfileasync",
-        "utils_ditaotwrapper_parsetranstypes"
-      ],
-      "qualifiedPath": [
-        "utils_ditaotwrapper_ditaotwrapper_getavailabletranstypes",
-        "utils_ditaotwrapper_execfileasync",
-        "utils_ditaotwrapper_parsetranstypes"
-      ],
-      "depth": 1,
-      "nodeCount": 3,
-      "fileCount": 1,
-      "files": [
-        "src/utils/ditaOtWrapper.ts"
       ],
       "criticality": 0.16,
       "warnings": []
@@ -13283,6 +13315,28 @@
       "warnings": []
     },
     {
+      "id": "flow:src_settings_getdocumentsettings",
+      "name": "getDocumentSettings",
+      "entryPoint": "src_settings_getdocumentsettings",
+      "entryPointId": "src_settings_getdocumentsettings",
+      "path": [
+        "src_settings_getdocumentsettings",
+        "src_settings_fortrust"
+      ],
+      "qualifiedPath": [
+        "src_settings_getdocumentsettings",
+        "src_settings_fortrust"
+      ],
+      "depth": 1,
+      "nodeCount": 2,
+      "fileCount": 1,
+      "files": [
+        "server/src/settings.ts"
+      ],
+      "criticality": 0.16,
+      "warnings": []
+    },
+    {
       "id": "flow:utils_providerfactory_getproviderfactory",
       "name": "getProviderFactory",
       "entryPoint": "utils_providerfactory_getproviderfactory",
@@ -13704,6 +13758,30 @@
       "fileCount": 1,
       "files": [
         "src/utils/errorUtils.ts"
+      ],
+      "criticality": 0.16,
+      "warnings": []
+    },
+    {
+      "id": "flow:preview_paths_isreallyinside",
+      "name": "isReallyInside",
+      "entryPoint": "preview_paths_isreallyinside",
+      "entryPointId": "preview_paths_isreallyinside",
+      "path": [
+        "preview_paths_isreallyinside",
+        "preview_paths_isinside",
+        "preview_paths_realpath"
+      ],
+      "qualifiedPath": [
+        "preview_paths_isreallyinside",
+        "preview_paths_isinside",
+        "preview_paths_realpath"
+      ],
+      "depth": 1,
+      "nodeCount": 3,
+      "fileCount": 1,
+      "files": [
+        "src/preview/paths.ts"
       ],
       "criticality": 0.16,
       "warnings": []
@@ -14474,6 +14552,28 @@
       "fileCount": 1,
       "files": [
         "server/src/services/keySpaceService.ts"
+      ],
+      "criticality": 0.16,
+      "warnings": []
+    },
+    {
+      "id": "flow:utils_workspacetrust_requiretrust",
+      "name": "requireTrust",
+      "entryPoint": "utils_workspacetrust_requiretrust",
+      "entryPointId": "utils_workspacetrust_requiretrust",
+      "path": [
+        "utils_workspacetrust_requiretrust",
+        "utils_workspacetrust_needstrustmessage"
+      ],
+      "qualifiedPath": [
+        "utils_workspacetrust_requiretrust",
+        "utils_workspacetrust_needstrustmessage"
+      ],
+      "depth": 1,
+      "nodeCount": 2,
+      "fileCount": 1,
+      "files": [
+        "src/utils/workspaceTrust.ts"
       ],
       "criticality": 0.16,
       "warnings": []
