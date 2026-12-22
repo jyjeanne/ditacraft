@@ -1,24 +1,24 @@
 # Graph Report - .  (2026-12-22)
 
 ## Corpus Check
-- Large corpus: 3463 files · ~1,224,592 words. Semantic extraction will be expensive (many Claude tokens). Consider running on a subfolder, or use --no-semantic to run AST-only.
+- Large corpus: 3463 files · ~1,224,497 words. Semantic extraction will be expensive (many Claude tokens). Consider running on a subfolder, or use --no-semantic to run AST-only.
 
 ## Summary
-- 3699 nodes · 9011 edges · 140 communities detected
+- 3699 nodes · 9004 edges · 140 communities detected
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS
 - Token cost: 0 input · 0 output
-- Edge kinds: contains: 2400 · calls: 2057 · imports: 2029 · imports_from: 1137 · method: 898 · MODIFIES: 383 · re_exports: 74 · inherits: 17 · implements: 14 · ON_BRANCH: 1 · cites: 1
+- Edge kinds: contains: 2400 · calls: 2057 · imports: 2024 · imports_from: 1135 · method: 898 · MODIFIES: 383 · re_exports: 74 · inherits: 17 · implements: 14 · ON_BRANCH: 1 · cites: 1
 
 
 ## Input Scope
 - Requested: auto
 - Resolved: committed (source: default-auto)
 - Included files: 3463 · Candidates: 4062
-- Excluded: 0 untracked · 42048 ignored · 34 sensitive · 0 missing committed
+- Excluded: 0 untracked · 42566 ignored · 34 sensitive · 0 missing committed
 - Recommendation: Use --scope all or graphify.yaml inputs.corpus for a knowledge-base folder.
 
 ## Graph Freshness
-- Built from Git commit: `b92216a`
+- Built from Git commit: `933a25f`
 - Compare this hash to `git rev-parse HEAD` before trusting freshness-sensitive graph output.
 ## God Nodes (most connected - your core abstractions)
 1. `KeySpaceService` - 92 edges
@@ -56,7 +56,7 @@ Nodes (86): RFC-6570, BuildContextSnapshotParams, ContextSnapshotResult, Fragmen
 
 ### Community 2 - "Community 2"
 Cohesion: 0.03
-Nodes (39): main, b92216a [npm]: bump the production-dependencies group across 1 directory with 3 updates, fs, path, vscode, enumerateAttributes(), GetSubjectSchemeAttributesParams, GetSubjectSchemeAttributesResult (+31 more)
+Nodes (39): main, 933a25f build: type-check the MCP server in check-types, fs, path, vscode, enumerateAttributes(), GetSubjectSchemeAttributesParams, GetSubjectSchemeAttributesResult (+31 more)
 
 ### Community 3 - "Community 3"
 Cohesion: 0.05
@@ -670,6 +670,6 @@ _Questions this graph is uniquely positioned to answer:_
 - **Should `Community 0` be split into smaller, more focused modules?**
   _Cohesion score 0.030416951469583047 - nodes in this community are weakly interconnected._
 - **Should `Community 1` be split into smaller, more focused modules?**
-  _Cohesion score 0.032758866258367755 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.03247400655177325 - nodes in this community are weakly interconnected._
 - **Should `Community 2` be split into smaller, more focused modules?**
   _Cohesion score 0.030358504958047292 - nodes in this community are weakly interconnected._
