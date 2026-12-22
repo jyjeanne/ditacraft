@@ -12,7 +12,7 @@ If you want to install the plugin locally from source code for development or te
 Ensure you have the following installed:
 - **Node.js** 18.x or 20.x ([Download](https://nodejs.org/))
 - **npm** (comes with Node.js)
-- **VS Code** 1.80 or higher
+- **VS Code** 1.125 or higher
 - **Git** (optional, for cloning)
 
 ### Step 2: Get the Source Code
@@ -95,7 +95,7 @@ npm install -g @vscode/vsce
 ### Issue: Extension not appearing in VS Code
 **Solution:**
 - Verify the `.vsix` file was created successfully
-- Check VS Code version is 1.80 or higher
+- Check VS Code version is 1.125 or higher
 - Try uninstalling any existing version first
 - Restart VS Code completely
 

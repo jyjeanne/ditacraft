@@ -8,7 +8,7 @@
         <prereq>
             <p>Before installing DITA Craft, ensure you have:</p>
             <ul>
-                <li>Visual Studio Code 1.80 or higher</li>
+                <li>Visual Studio Code 1.125 or higher</li>
                 <li>DITA-OT 4.2.1 or higher (for publishing features)</li>
             </ul>
         </prereq>

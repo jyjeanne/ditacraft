@@ -56,6 +56,12 @@
     "onWebviewPanel:ditacraft.visualPreview",
     "onCustomEditor:ditacraft.visualEditor"
   ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false,
+      "description": "DITA Craft runs external tools (DITA-OT, xmllint) from workspace settings, so it needs a trusted workspace. Use \"Workspaces: Manage Workspace Trust\" to trust this folder and enable it."
+    }
+  },
   "main": "./out/extension.js",
   "contributes": {
     "chatParticipants": [

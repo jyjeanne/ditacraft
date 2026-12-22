@@ -25,7 +25,7 @@
             <title>Prerequisites</title>
             <p>To use DITA Craft effectively, you should have:</p>
             <ul>
-                <li>Visual Studio Code 1.80 or higher installed</li>
+                <li>Visual Studio Code 1.125 or higher installed</li>
                 <li>Basic familiarity with XML concepts</li>
                 <li>Understanding of DITA fundamentals (helpful but not required)</li>
             </ul>

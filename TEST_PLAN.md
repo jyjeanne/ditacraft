@@ -10,7 +10,7 @@ This document provides step-by-step test procedures to verify every LSP feature 
 
 ## Prerequisites
 
-1. VS Code 1.80+ with DitaCraft extension installed (or running in debug mode with F5)
+1. VS Code 1.125+ with DitaCraft extension installed (or running in debug mode with F5)
 2. A workspace containing DITA files (the `docs/user-guide/` directory works well)
 3. At least one `.ditamap` or `.bookmap` file in the workspace
 4. Server running (check Output panel > "DitaCraft LSP" for server startup messages)
