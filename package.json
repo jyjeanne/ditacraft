@@ -1192,7 +1192,7 @@
     "package": "vsce package",
     "esbuild-base": "node esbuild.js",
     "build-standalone": "node esbuild-standalone.js",
-    "check-types": "tsc --noEmit && tsc --noEmit --project server/tsconfig.json && tsc --noEmit --project tsconfig.webview.json",
+    "check-types": "tsc --noEmit && tsc --noEmit --project server/tsconfig.json && tsc --noEmit --project mcp/tsconfig.json && tsc --noEmit --project tsconfig.webview.json",
     "pretest": "npm run compile-tests && npm run lint",
     "compile-tests": "tsc -p ./",
     "lint": "eslint",
