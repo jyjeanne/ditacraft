@@ -32,7 +32,7 @@ Runs type checking and esbuild for both client and server via `esbuild.js`. Prod
 ```bash
 npm run check-types
 ```
-Runs `tsc --noEmit` for both client and server. Faster than a full compile when you only want type errors.
+Runs `tsc --noEmit` for the client, the server, the MCP server and the webviews. Faster than a full compile when you only want type errors.
 
 ### Development Watch Mode (Recommended)
 ```bash
