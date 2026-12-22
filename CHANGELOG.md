@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+Compatible with VS Code 1.151. The minimum version is still 1.125.
+
+### Changed
+- DITA Craft now states that it needs a trusted workspace, and VS Code shows the reason. Since version 1.126, VS Code opens new folders in Restricted Mode without asking, where DITA Craft is disabled: the README explains how to enable it.
+
+### Fixed
+- The documentation gave VS Code 1.80 as the minimum version: it is 1.125.
+
 ## [0.12.1] - 2026-12-22
 
 A maintenance release: updated dependencies. No feature or setting changes.

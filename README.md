@@ -315,7 +315,7 @@ To build and install DITA Craft from its source code (development, testing), see
 ## Prerequisites
 
 ### Required
-- **VS Code** 1.80 or higher
+- **VS Code** 1.125 or higher
 - **Node.js** 18.x or 20.x (for development)
 
 ### For Publishing
@@ -866,6 +866,18 @@ The current implementation provides comprehensive navigation support. Remaining 
 - Reused content, keys' texts and link titles are shown resolved and read only — edit them where they come from, or use **Replace with copy**
 
 ## Troubleshooting
+
+### DITA Craft Is Disabled in a New Folder
+
+**Problem:** No validation, no DITA commands or views, and VS Code shows "Restricted Mode"
+
+Since version 1.126, VS Code opens new folders in Restricted Mode without asking whether you trust them. DITA Craft runs external tools (DITA-OT, xmllint), so VS Code keeps it disabled there.
+
+**Solution:**
+1. Run "Workspaces: Manage Workspace Trust" from the Command Palette
+2. Click **Trust**, if you trust the content of the folder
+
+To be asked again each time you open a new folder, set `security.workspace.trust.startupPrompt` to `once`.
 
 ### DITA-OT Not Found
 

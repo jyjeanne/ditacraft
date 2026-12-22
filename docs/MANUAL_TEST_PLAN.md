@@ -29,7 +29,7 @@ This document provides a comprehensive manual test plan covering all validation 
 ## 1. Prerequisites
 
 ### Required Software
-- [ ] VS Code 1.80+
+- [ ] VS Code 1.125+
 - [ ] Node.js 18.x or 20.x
 - [ ] DITA-OT 4.2.1+ (for publishing tests)
 - [ ] xmllint (optional, for xmllint engine tests)
