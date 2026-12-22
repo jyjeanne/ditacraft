@@ -14,11 +14,11 @@
 - Requested: auto
 - Resolved: committed (source: default-auto)
 - Included files: 3463 · Candidates: 4062
-- Excluded: 0 untracked · 41842 ignored · 34 sensitive · 0 missing committed
+- Excluded: 0 untracked · 42048 ignored · 34 sensitive · 0 missing committed
 - Recommendation: Use --scope all or graphify.yaml inputs.corpus for a knowledge-base folder.
 
 ## Graph Freshness
-- Built from Git commit: `581b841`
+- Built from Git commit: `b92216a`
 - Compare this hash to `git rev-parse HEAD` before trusting freshness-sensitive graph output.
 ## God Nodes (most connected - your core abstractions)
 1. `KeySpaceService` - 92 edges
@@ -56,7 +56,7 @@ Nodes (86): RFC-6570, BuildContextSnapshotParams, ContextSnapshotResult, Fragmen
 
 ### Community 2 - "Community 2"
 Cohesion: 0.03
-Nodes (39): main, 581b841 [npm]: bump @vscode/test-electron from 3.1.0 to 4.0.0, fs, path, vscode, enumerateAttributes(), GetSubjectSchemeAttributesParams, GetSubjectSchemeAttributesResult (+31 more)
+Nodes (39): main, b92216a [npm]: bump the production-dependencies group across 1 directory with 3 updates, fs, path, vscode, enumerateAttributes(), GetSubjectSchemeAttributesParams, GetSubjectSchemeAttributesResult (+31 more)
 
 ### Community 3 - "Community 3"
 Cohesion: 0.05

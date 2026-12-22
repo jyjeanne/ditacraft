@@ -2,7 +2,7 @@
   "schema": "engram_workspace_manifest_v1",
   "schema_version": 1,
   "contract": "workspace-bundle-contract-v1",
-  "generated_at": "2026-12-22T03:26:43.166Z",
+  "generated_at": "2026-12-22T09:43:12.930Z",
   "graph_hash": null,
   "present_count": 4,
   "counts": {
@@ -17,7 +17,7 @@
       "path": "entities.json",
       "schema": null,
       "present": true,
-      "sha256": "35b4528aa09388f19e16d69f8d3e9604319f8d847618803aa5e52ae72e214c3a",
+      "sha256": "7f3f9834430f9e1e128730baa618c4a8d4be52e07bedf01a618519855243547c",
       "size_bytes": 684390,
       "role": "entities"
     },
@@ -26,8 +26,8 @@
       "path": "graph.json",
       "schema": null,
       "present": true,
-      "sha256": "ee1220e0c8295fe205401adf56eca2f41b45e59adfe19450f756dfc0ac904d43",
-      "size_bytes": 7458633,
+      "sha256": "b8a4d0d32d52e951443ff1e08200bea6861082d6f882d7ee60681f3a57574095",
+      "size_bytes": 7458686,
       "role": "graph"
     },
     {
@@ -44,8 +44,8 @@
       "path": "scene.json",
       "schema": null,
       "present": true,
-      "sha256": "6d5cbec6b3822a66099879ba0891285e0cd701226bc64a930923793168a79bd9",
-      "size_bytes": 2673509,
+      "sha256": "a13d621e8a6aae126d11baad4a68eec01539e6ad2eb17f942351bb185c3c7c85",
+      "size_bytes": 2673381,
       "role": "scene"
     },
     {
