@@ -967,7 +967,7 @@ A maintenance release, with no feature or setting changes.
 
 **Dependencies:** `vscode-languageclient` 12, `@anthropic-ai/sdk` 1.23, `openai` 7.79, `@modelcontextprotocol/sdk` 1.32.3, and the visual editor's ProseMirror packages.
 
-**Security:** `cross-spawn` and `ws`, brought in by other dependencies, are updated to fix known vulnerabilities.
+**Security:** no known vulnerability is left in the production dependencies (`fast-xml-parser`, `hono`, `@hono/node-server`, `semver`, `minimatch`, `cross-spawn`, `ws`).
 
 See the [CHANGELOG](CHANGELOG.md) for details.
 
