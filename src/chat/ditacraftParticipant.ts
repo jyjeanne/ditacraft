@@ -10,7 +10,7 @@
 
 import * as vscode from 'vscode';
 import { AIServiceOrchestrator } from '../llm/aiServiceOrchestrator';
-import { AI_DISABLED_MESSAGE, AI_ENABLED_SETTING, isAiEnabled } from '../llm/aiEnabled';
+import { AI_ENABLED_SETTING, aiDisabledReason, isAiEnabled } from '../llm/aiEnabled';
 import { getErrorMessage } from '../utils/errorUtils';
 
 const PARTICIPANT_ID = 'ditacraft';
@@ -56,8 +56,10 @@ export async function handleRequest(
     _context: vscode.ExtensionContext
 ): Promise<void> {
     if (!isAiEnabled()) {
-        response.markdown(AI_DISABLED_MESSAGE.replace(AI_ENABLED_SETTING, `\`${AI_ENABLED_SETTING}\``));
-        response.button({ command: 'workbench.action.openSettings', arguments: [AI_ENABLED_SETTING], title: 'Open Setting' });
+        response.markdown(aiDisabledReason().replace(AI_ENABLED_SETTING, `\`${AI_ENABLED_SETTING}\``));
+        response.button(vscode.workspace.isTrusted
+            ? { command: 'workbench.action.openSettings', arguments: [AI_ENABLED_SETTING], title: 'Open Setting' }
+            : { command: 'workbench.trust.manage', title: 'Manage Workspace Trust' });
         return;
     }
     if (!request.command) {

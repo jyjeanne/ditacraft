@@ -13,6 +13,7 @@ import { logger } from '../utils/logger';
 import { fireAndForget } from '../utils/errorUtils';
 import { DitaPreviewPanel } from '../providers/previewPanel';
 import { VisualPreviewPanel } from '../preview/visualPreviewPanel';
+import { requireTrust } from '../utils/workspaceTrust';
 import { configManager } from '../utils/configurationManager';
 import { promptForDitaval, resolveDitavalPath } from './publishProfilesCommand';
 import { movedPath, type PathMove } from '../utils/movedPaths';
@@ -164,7 +165,8 @@ export async function pickPreviewFilterCommand(): Promise<void> {
  */
 export async function previewHTML5Command(uri?: vscode.Uri, preserveFocus = false): Promise<void> {
     const target = uri ?? vscode.window.activeTextEditor?.document.uri;
-    if (configManager.get('previewEngine') === 'dita-ot' || (target && /\.(ditamap|bookmap)$/i.test(target.fsPath))) {
+    // In Restricted Mode DITA-OT does not run: a topic is shown by the visual preview.
+    if ((configManager.get('previewEngine') === 'dita-ot' && vscode.workspace.isTrusted) || (target && /\.(ditamap|bookmap)$/i.test(target.fsPath))) {
         return previewDitaOtCommand(uri, preserveFocus);
     }
     if (!target) {
@@ -195,6 +197,9 @@ export async function previewHTML5Command(uri?: vscode.Uri, preserveFocus = fals
  *        auto-refresh so the cursor stays in the document.
  */
 export async function previewDitaOtCommand(uri?: vscode.Uri, preserveFocus = false): Promise<void> {
+    if (!requireTrust('The DITA-OT preview')) {
+        return;
+    }
     try {
         // Get and validate file URI
         const fileUri = await getAndValidateFileUri(uri);

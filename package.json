@@ -58,8 +58,30 @@
   ],
   "capabilities": {
     "untrustedWorkspaces": {
-      "supported": false,
-      "description": "DITA Craft runs external tools (DITA-OT, xmllint) from workspace settings, so it needs a trusted workspace. Use \"Workspaces: Manage Workspace Trust\" to trust this folder and enable it."
+      "supported": "limited",
+      "description": "In Restricted Mode you can edit, validate and preview DITA files. Publishing, watch mode and the other DITA-OT features, the AI features and the maps' DITA-OT preview are off, the project's catalog, schemas, custom rules, templates and style sheets are not used, and files are read only in the workspace folders.",
+      "restrictedConfigurations": [
+        "ditacraft.ditaOtPath",
+        "ditacraft.ditaOtInstallTargetDir",
+        "ditacraft.ditaOtPreferredVersion",
+        "ditacraft.ditaOtRegistryUrl",
+        "ditacraft.ditaOtArgs",
+        "ditacraft.outputDirectory",
+        "ditacraft.publishingProfiles",
+        "ditacraft.lastUsedPublishingProfile",
+        "ditacraft.previewCustomCss",
+        "ditacraft.imagePasteFolder",
+        "ditacraft.customRulesFile",
+        "ditacraft.xmlCatalogPath",
+        "ditacraft.rngSchemaPath",
+        "ditacraft.templatesPath",
+        "ditacraft.ai.mode",
+        "ditacraft.ai.provider.anthropic.model",
+        "ditacraft.ai.provider.openai.model",
+        "ditacraft.ai.provider.ollama.enabled",
+        "ditacraft.ai.provider.ollama.baseUrl",
+        "ditacraft.ai.provider.ollama.model"
+      ]
     }
   },
   "main": "./out/extension.js",
@@ -173,16 +195,19 @@
       },
       {
         "command": "ditacraft.publish",
+        "enablement": "isWorkspaceTrusted",
         "title": "DITA: Publish (Select Format)",
         "icon": "$(export)"
       },
       {
         "command": "ditacraft.publishHTML5",
+        "enablement": "isWorkspaceTrusted",
         "title": "DITA: Publish to HTML5",
         "icon": "$(globe)"
       },
       {
         "command": "ditacraft.managePublishingProfiles",
+        "enablement": "isWorkspaceTrusted",
         "title": "DITA: Manage Publishing Profiles"
       },
       {
@@ -197,6 +222,7 @@
       },
       {
         "command": "ditacraft.previewDitaOt",
+        "enablement": "isWorkspaceTrusted",
         "title": "DITA: Preview with DITA-OT",
         "icon": "$(globe)"
       },
@@ -280,6 +306,7 @@
       },
       {
         "command": "ditacraft.startWatchMode",
+        "enablement": "isWorkspaceTrusted",
         "title": "DITA: Start Watch Mode",
         "icon": "$(eye)"
       },
@@ -295,14 +322,17 @@
       },
       {
         "command": "ditacraft.configureDitaOT",
+        "enablement": "isWorkspaceTrusted",
         "title": "DITA: Configure DITA-OT Path"
       },
       {
         "command": "ditacraft.installDitaOT",
+        "enablement": "isWorkspaceTrusted",
         "title": "DITA: Install DITA-OT"
       },
       {
         "command": "ditacraft.manageDitaOtPlugins",
+        "enablement": "isWorkspaceTrusted",
         "title": "DITA: Manage DITA-OT Plugins"
       },
       {
@@ -381,15 +411,18 @@
       },
       {
         "command": "ditacraft.validateGuide",
+        "enablement": "isWorkspaceTrusted",
         "title": "DITA: Validate Entire Guide Using DITA-OT"
       },
       {
         "command": "ditacraft.configureAI",
+        "enablement": "isWorkspaceTrusted",
         "title": "DITA Craft: Configure AI Settings",
         "category": "DITA Craft"
       },
       {
         "command": "ditacraft.restructureMap",
+        "enablement": "isWorkspaceTrusted",
         "title": "DITA Craft: Restructure Active DITA Map",
         "category": "DITA Craft",
         "icon": "$(wand)"
@@ -1203,6 +1236,7 @@
     "compile-tests": "tsc -p ./",
     "lint": "eslint",
     "test": "node ./out/test/runTest.js",
+    "test:restricted": "npm run esbuild-base -- --sourcemap && npm run compile-tests && node ./out/test/runRestrictedTest.js",
     "test:mcp": "cd mcp && npx tsc -p test/tsconfig.json && npx mocha \"out/test/mcp/test/*.test.js\" \"out/test/mcp/test/**/*.test.js\" --ui tdd --timeout 30000",
     "coverage": "npx c8 npm test",
     "coverage:check": "npx c8 check-coverage",

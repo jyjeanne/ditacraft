@@ -491,9 +491,9 @@ export class VisualPreviewPanel implements vscode.Disposable {
     private webviewUri(absolutePath: string): string | undefined {
         const file = vscode.Uri.file(absolutePath);
         // In Restricted Mode a link inside an allowed folder must not lead outside it.
-        const checked = vscode.workspace.isTrusted ? absolutePath : realPathSync(absolutePath);
-        const allowed = this.resourceRoots().some((root) => root.scheme === 'file'
-            && isInside(checked, vscode.workspace.isTrusted ? root.fsPath : realPathSync(root.fsPath)));
+        // The path as written is checked first: one that is outside is not looked up.
+        const allowed = this.resourceRoots().some((root) => root.scheme === 'file' && isInside(path.resolve(absolutePath), root.fsPath)
+            && (vscode.workspace.isTrusted || isInside(realPathSync(absolutePath), realPathSync(root.fsPath))));
         return allowed ? this.panel.webview.asWebviewUri(file).toString() : undefined;
     }
 

@@ -1,3 +1,6 @@
+// First: it guards the file access of the modules imported after it (Restricted Mode).
+import { isFileAccessRestricted, restrictFileAccess } from './utils/restrictedFs';
+
 import {
     createConnection,
     TextDocuments,
@@ -93,6 +96,8 @@ const connection = createConnection(ProposedFeatures.all);
 // Create document manager for open text documents
 const documents: TextDocuments<TextDocument> = new TextDocuments(TextDocument);
 
+/** The extension's folder (bundled grammars), readable in Restricted Mode. */
+let serverRoot = '';
 let hasConfigurationCapability = false;
 let hasWorkspaceFolderCapability = false;
 let keySpaceService: KeySpaceService | undefined;
@@ -143,7 +148,13 @@ connection.onInitialize((params: InitializeParams): InitializeResult => {
         || path.resolve(serverDir, '..', '..');
 
     // Pass external catalog path from initialization options if available
-    const initOptions = params.initializationOptions as { xmlCatalogPath?: string } | undefined;
+    const initOptions = params.initializationOptions as { xmlCatalogPath?: string; trusted?: boolean } | undefined;
+    serverRoot = extensionPath;
+    if (initOptions?.trusted === false) {
+        // Restricted Mode: only the workspace folders and the bundled grammars are read.
+        restrictFileAccess([...workspaceFolders, extensionPath]);
+        connection.console.log('Restricted Mode: files are read only in the workspace folders');
+    }
     catalogValidationService.initialize(extensionPath, initOptions?.xmlCatalogPath || undefined);
     if (catalogValidationService.isAvailable) {
         connection.console.log('TypesXML catalog validation initialized (DITA 1.2/1.3/2.0)');
@@ -180,6 +191,9 @@ connection.onInitialized(() => {
                 const added = event.added.map((f: WorkspaceFolder) => uriToPath(f.uri));
                 const removed = event.removed.map((f: WorkspaceFolder) => uriToPath(f.uri));
                 keySpaceService.updateWorkspaceFolders(added, removed);
+                if (isFileAccessRestricted()) {
+                    restrictFileAccess([...keySpaceService.getWorkspaceFolders(), serverRoot]);
+                }
             }
         });
     }
@@ -404,6 +418,25 @@ connection.onDidChangeConfiguration(async (change: DidChangeConfigurationParams)
             (change.settings?.ditacraft || {}) as DitaCraftSettings
         );
     }
+    await applySettings();
+});
+
+// The user trusted the workspace (sent by the client): files outside it, the project catalog,
+// the RELAX NG schemas and the custom rules are used from now on.
+connection.onNotification('ditacraft/workspaceTrusted', async () => {
+    if (!isFileAccessRestricted()) {
+        return;
+    }
+    restrictFileAccess(undefined);
+    connection.console.log('Workspace trusted: file access is no longer restricted');
+    clearDocumentSettings();
+    keySpaceService?.updateWorkspaceFolders([], []); // drops the key spaces built without outside maps
+    subjectSchemeService.shutdown();
+    await applySettings();
+});
+
+/** Use the settings as they are now, and validate the open documents again. */
+async function applySettings(): Promise<void> {
     keySpaceService?.reloadCacheConfig();
 
     // Re-initialize catalog service if xmlCatalogPath changed
@@ -414,7 +447,7 @@ connection.onDidChangeConfiguration(async (change: DidChangeConfigurationParams)
 
     validationPipeline.invalidateAll();
     connection.languages.diagnostics.refresh();
-});
+}
 
 // Pull-based diagnostics handler
 connection.languages.diagnostics.on(async (params: DocumentDiagnosticParams, token): Promise<DocumentDiagnosticReport> => {

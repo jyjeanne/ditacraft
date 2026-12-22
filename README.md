@@ -867,17 +867,21 @@ The current implementation provides comprehensive navigation support. Remaining 
 
 ## Troubleshooting
 
-### DITA Craft Is Disabled in a New Folder
+### Publishing or AI Is Not Available in a New Folder
 
-**Problem:** No validation, no DITA commands or views, and VS Code shows "Restricted Mode"
+**Problem:** VS Code shows "Restricted Mode", and the publishing, DITA-OT and AI commands are missing or say that the workspace must be trusted
 
-Since version 1.126, VS Code opens new folders in Restricted Mode without asking whether you trust them. DITA Craft runs external tools (DITA-OT, xmllint), so VS Code keeps it disabled there.
+Since version 1.126, VS Code opens new folders in Restricted Mode without asking whether you trust them. There, DITA Craft edits, validates and previews topics, but:
+- it runs no program: publishing, watch mode, guide validation and the preview of maps, which need DITA-OT, are off
+- AI is off: no content is sent to a provider
+- the folder's own settings for paths, URLs and DITA-OT arguments are ignored, and no XML catalog, RELAX NG schemas, custom rules or custom CSS are used
+- files are read only in the workspace folders: a reference that leads outside is reported as missing
 
 **Solution:**
 1. Run "Workspaces: Manage Workspace Trust" from the Command Palette
-2. Click **Trust**, if you trust the content of the folder
+2. Click **Trust**, if you trust the content of the folder. Everything is available at once
 
-To be asked again each time you open a new folder, set `security.workspace.trust.startupPrompt` to `once`.
+To be asked each time you open a new folder, set `security.workspace.trust.startupPrompt` to `once`.
 
 ### DITA-OT Not Found
 

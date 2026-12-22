@@ -32,6 +32,7 @@ export async function startLanguageClient(
 
     // Pass initial configuration to the server
     const config = vscode.workspace.getConfiguration('ditacraft');
+    const trusted = vscode.workspace.isTrusted;
     const xmlCatalogPath = config.get<string>('xmlCatalogPath', '');
 
     const clientOptions: LanguageClientOptions = {
@@ -47,7 +48,9 @@ export async function startLanguageClient(
             ],
         },
         initializationOptions: {
-            xmlCatalogPath: xmlCatalogPath || undefined,
+            xmlCatalogPath: (trusted && xmlCatalogPath) || undefined,
+            // Restricted Mode: the server then reads files only in the workspace folders.
+            trusted,
         },
         outputChannelName: 'DITA Language Server',
     };
@@ -60,6 +63,17 @@ export async function startLanguageClient(
     );
 
     await client.start();
+    if (!trusted) {
+        const running = client;
+        const notify = () => running.sendNotification('ditacraft/workspaceTrusted');
+        if (vscode.workspace.isTrusted) {
+            await notify(); // trusted while the server was starting
+        } else {
+            context.subscriptions.push(vscode.workspace.onDidGrantWorkspaceTrust(() => {
+                notify().catch((error: unknown) => logger.error('Could not tell the language server that the workspace is trusted', error));
+            }));
+        }
+    }
     logger.info('DITA Language Server started');
 }
 

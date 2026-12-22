@@ -38,6 +38,7 @@ import { promises as fsPromises } from 'fs';
 import { logger } from './logger';
 import { MAX_MAP_REFERENCES, TIME_CONSTANTS, CACHE_DEFAULTS, DEBOUNCE_CONSTANTS } from './constants';
 import { configManager } from './configurationManager';
+import { mayReadFile } from './workspaceTrust';
 
 /**
  * Represents a single key definition in DITA
@@ -1551,6 +1552,9 @@ export class KeySpaceResolver implements vscode.Disposable {
      * Check if file exists asynchronously
      */
     private async fileExistsAsync(filePath: string): Promise<boolean> {
+        if (!await mayReadFile(filePath)) {
+            return false; // Restricted Mode: a map must not lead outside the workspace
+        }
         try {
             await fsPromises.access(filePath, fs.constants.F_OK);
             return true;

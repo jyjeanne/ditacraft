@@ -168,7 +168,8 @@ The status line always shows which grammar the page used.
 
 ## Restricted Mode
 
-In an untrusted workspace the preview still renders, but your custom CSS is not applied and the
+In an untrusted workspace the preview still renders topics (with this preview even when
+`ditacraft.previewEngine` is `dita-ot`, as DITA-OT does not run there; maps are not previewed), but your custom CSS is not applied and the
 project catalog is not used; images and reused files are read only from the topic's own workspace
 folder (a symbolic link pointing outside it is refused).
 

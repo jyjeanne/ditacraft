@@ -20,6 +20,7 @@ import { format } from '../shared/render/labels';
 import { parseReference, resolvePath } from '../preview/resolver';
 import { readWorkspaceText } from '../preview/workspaceText';
 import { logger } from '../utils/logger';
+import { mayReadFile } from '../utils/workspaceTrust';
 import { hrefFor } from './imageFiles';
 import { fileItems, fileSummary, pickItems, targetsInDocument, webLink, type FileTarget, type KeyTarget, type PickItem } from './linkTargets';
 
@@ -58,6 +59,9 @@ const parsed = new Map<string, { mtime: number; size: number; doc: Document | nu
 async function load(file: string, context: vscode.Uri): Promise<Document | null> {
     let stat: fs.Stats;
     try {
+        if (!await mayReadFile(file)) {
+            return null;
+        }
         stat = await fs.promises.stat(file);
     } catch {
         return null;
@@ -275,7 +279,7 @@ export async function openLinkTarget(document: vscode.TextDocument, target: Link
         topicId = ref.topicId === '.' ? undefined : ref.topicId;
         elemId = ref.elemId;
     }
-    if (!file || !fs.existsSync(file)) {
+    if (!file || !await mayReadFile(file) || !fs.existsSync(file)) {
         return target.href ?? target.keyref ?? '';
     }
     if (!/\.(dita|ditamap|bookmap|xml)$/i.test(file)) {

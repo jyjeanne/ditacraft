@@ -90,6 +90,15 @@ Compiles the client tests and runs `out/test/shared/**/*.test.js` with plain Moc
 
 The visual editor's invariant: an edit on the page reaches the document as one minimal text edit, and every node unchanged since load is written back byte for byte (`src/shared/editor/toSource.ts`). Any change to the editor core must keep the corpus fuzz suites green.
 
+### Restricted Mode Tests (VS Code, Untrusted Workspace)
+```bash
+npm run test:restricted
+```
+Runs `src/test/restricted/` in a window in Restricted Mode, on a workspace that tries to misuse the extension (`src/test/runRestrictedTest.ts`). In Restricted Mode nothing may run a program or send content to an AI provider, and files are read only in the workspace folders. When you add:
+- a command that runs a program: wrap it with `whenTrusted`/`requireTrust` (`src/utils/workspaceTrust.ts`) and give it `"enablement": "isWorkspaceTrusted"`
+- a setting with a path, a URL or arguments: list it in `capabilities.untrustedWorkspaces.restrictedConfigurations` (the suite checks this)
+- a client-side read of a path taken from a document: check it with `mayReadFile`. The server needs nothing: `server/src/utils/restrictedFs.ts` guards all of its `fs` access
+
 ### Server Tests (Standalone Mocha, No VS Code)
 ```bash
 cd server

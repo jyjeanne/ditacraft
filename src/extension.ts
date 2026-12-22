@@ -59,6 +59,7 @@ import { registerConditionHighlighting } from './providers/ditavalDecorationProv
 import { disposeDitaOtDiagnostics } from './utils/ditaOtErrorParser';
 import { UI_TIMEOUTS } from './utils/constants';
 import { followPathSettings } from './utils/pathSettings';
+import { requireTrust, whenTrusted } from './utils/workspaceTrust';
 import { getDitaOtOutputChannel, disposeDitaOtOutputChannel } from './utils/ditaOtOutputChannel';
 import { MapVisualizerPanel } from './providers/mapVisualizerPanel';
 import { ValidationReportPanel } from './providers/validationReportPanel';
@@ -253,13 +254,18 @@ export function activate(context: vscode.ExtensionContext) {
                     // A new mode, model or Ollama server is used at once, not after a restart.
                     fireAndForget(initializeRouter({ quiet: true }), 'LLMRouterService.initialize');
                 }
+            }),
+            vscode.workspace.onDidGrantWorkspaceTrust(() => {
+                if (isAiEnabled()) {
+                    fireAndForget(initializeRouter({ quiet: true }), 'LLMRouterService.initialize');
+                }
             })
         );
         // Register configureAI command (needs router + secretManager). It stays available with AI turned off.
         context.subscriptions.push(
-            vscode.commands.registerCommand('ditacraft.configureAI', () =>
+            vscode.commands.registerCommand('ditacraft.configureAI', whenTrusted('AI', () =>
                 configureAICommand(llmRouterService, secretManager)
-            )
+            ))
         );
 
         // ── Phase 2: AI Orchestrator, Chat Participant, Commands ─────────
@@ -307,7 +313,17 @@ export function activate(context: vscode.ExtensionContext) {
         outputChannel.appendLine('LLM router and AI features initialized');
 
         // Verify DITA-OT installation on activation (async - don't wait)
-        verifyDitaOtInstallation();
+        // In Restricted Mode DITA-OT does not run: it is verified once the workspace is trusted.
+        if (vscode.workspace.isTrusted) {
+            verifyDitaOtInstallation();
+        } else {
+            logger.info('Restricted Mode: DITA-OT and AI are off');
+            context.subscriptions.push(vscode.workspace.onDidGrantWorkspaceTrust(() => {
+                getGlobalKeySpaceResolver().clearCache(); // built without the maps outside the workspace
+                ditaOtWrapper.reloadConfiguration();
+                void verifyDitaOtInstallation();
+            }));
+        }
 
         // Show welcome message on first activation
         showWelcomeMessage(context);
@@ -709,6 +725,9 @@ function registerMoveTopicFeature(context: vscode.ExtensionContext): void {
 function registerWatchModeFeature(context: vscode.ExtensionContext): void {
     context.subscriptions.push(
         vscode.commands.registerCommand('ditacraft.startWatchMode', async (uri?: vscode.Uri) => {
+            if (!requireTrust('Watch mode')) {
+                return;
+            }
             try {
                 logger.info('Command invoked: ditacraft.startWatchMode');
                 await startWatchModeCommand(uri);
@@ -820,16 +839,16 @@ function registerCommands(context: vscode.ExtensionContext): void {
             const uri = arg instanceof DitaExplorerItem
                 ? (arg.mapNode.filePath ? vscode.Uri.file(arg.mapNode.filePath) : undefined)
                 : arg;
-            return publishCommand(uri);
+            return requireTrust('Publishing') ? publishCommand(uri) : undefined;
         })
     );
 
     context.subscriptions.push(
-        vscode.commands.registerCommand('ditacraft.publishHTML5', publishHTML5Command)
+        vscode.commands.registerCommand('ditacraft.publishHTML5', whenTrusted('Publishing', publishHTML5Command))
     );
 
     context.subscriptions.push(
-        vscode.commands.registerCommand('ditacraft.managePublishingProfiles', managePublishingProfilesCommand)
+        vscode.commands.registerCommand('ditacraft.managePublishingProfiles', whenTrusted('Publishing', managePublishingProfilesCommand))
     );
 
     context.subscriptions.push(
@@ -1039,15 +1058,15 @@ function registerCommands(context: vscode.ExtensionContext): void {
 
     // Configuration commands
     context.subscriptions.push(
-        vscode.commands.registerCommand('ditacraft.configureDitaOT', configureDitaOTCommand)
+        vscode.commands.registerCommand('ditacraft.configureDitaOT', whenTrusted('DITA-OT', configureDitaOTCommand))
     );
 
     context.subscriptions.push(
-        vscode.commands.registerCommand('ditacraft.installDitaOT', installDitaOtCommand)
+        vscode.commands.registerCommand('ditacraft.installDitaOT', whenTrusted('DITA-OT', installDitaOtCommand))
     );
 
     context.subscriptions.push(
-        vscode.commands.registerCommand('ditacraft.manageDitaOtPlugins', manageDitaOtPluginsCommand)
+        vscode.commands.registerCommand('ditacraft.manageDitaOtPlugins', whenTrusted('DITA-OT', manageDitaOtPluginsCommand))
     );
 
     context.subscriptions.push(
@@ -1098,7 +1117,7 @@ function registerCommands(context: vscode.ExtensionContext): void {
     // Validate Guide command (DITA-OT full guide validation)
     context.subscriptions.push(
         vscode.commands.registerCommand('ditacraft.validateGuide',
-            () => validateGuideCommand(context))
+            whenTrusted('Guide validation with DITA-OT', () => validateGuideCommand(context)))
     );
 
     // Test command for debugging (intentionally throws error)
@@ -1203,7 +1222,7 @@ function handleConfigurationChange(event: ConfigurationChangeEvent): void {
         outputChannel.appendLine('  → DITA-OT wrapper configuration reloaded');
 
         // Verify installation if path changed
-        if (changedKeys.includes('ditaOtPath')) {
+        if (changedKeys.includes('ditaOtPath') && vscode.workspace.isTrusted) {
             logger.debug('DITA-OT path changed, verifying installation');
             verifyDitaOtInstallation();
         }
