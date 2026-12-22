@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.12.1] - 2026-12-22
+
+A maintenance release: updated dependencies. No feature or setting changes.
+
+### Changed
+- Dependencies updated: `vscode-languageclient` 12.0, `@anthropic-ai/sdk` 1.23, `openai` 7.79 and `@modelcontextprotocol/sdk` 1.32.3, and in the visual editor `prosemirror-view` 1.44.4, `prosemirror-transform` 1.13 and `prosemirror-history` 1.5.3.
+
+### Security
+- `cross-spawn` (7.1.2) and `ws` (8.23.1), which other dependencies bring in, are updated to fix known vulnerabilities.
+
+### Development
+- Type checking runs on TypeScript 7 (`@typescript/native`), side by side with the TypeScript 6 API that `typescript-eslint` needs.
+- `npm run check-types` also checks the MCP server, whose unused imports and dead code are removed.
+- The visual editor and DITAVAL editor integration tests no longer depend on the window layout or on the editor focus, which made them unstable on macOS.
+- Development dependencies updated: `@sentropic/engram` 0.32, `@vscode/test-electron` 4.0, `glob` 15.0.8, `eslint` 10.17, `typescript-eslint` 8.76 and `@types/yauzl` 3.4.
+
 ## [0.12.0] - 2026-11-22
 
 DITA-OT from VS Code: DITA Craft installs DITA-OT, and lists, installs and uninstalls its plugins. On Windows, DITA-OT now runs from deep folders.
