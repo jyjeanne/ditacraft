@@ -1,6 +1,3 @@
-import * as path from 'path';
-import * as fs from 'fs';
-
 import type { McpContext } from '../types';
 import { resolvePath, fileUriToFsPath } from '../workspace';
 import { log } from '../logger';
@@ -52,7 +49,7 @@ export async function handleDitaKeySpace(
     }
     log('debug', `Building key space for root map: ${rootMapPath}`);
 
-    const _keySpace = await ctx.keySpaceService.buildKeySpace(rootMapPath);
+    await ctx.keySpaceService.buildKeySpace(rootMapPath);
     const allKeys = await ctx.keySpaceService.getAllKeys(rootMapPath);
 
     const keys: KeyEntry[] = [];

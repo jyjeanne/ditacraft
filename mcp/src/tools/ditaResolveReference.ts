@@ -4,8 +4,6 @@ import * as fs from 'fs';
 import type { McpContext } from '../types';
 import { resolvePath, validateWithinWorkspace, fileUriToFsPath } from '../workspace';
 import { parseReference, findElementByIdOffset } from '../../../server/src/utils/referenceParser';
-import { offsetToPosition, uriToPath } from '../../../server/src/utils/textUtils';
-import { log } from '../logger';
 
 interface DitaResolveReferenceArgs {
     fromUri?: string;
