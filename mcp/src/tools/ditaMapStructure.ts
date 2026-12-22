@@ -1,7 +1,6 @@
 import type { McpContext } from '../types';
-import { handleGetContextGraph, GetContextGraphParams, ContextGraph, MapNode, TopicRefNode } from '../../../server/src/features/contextGraph';
+import { handleGetContextGraph, GetContextGraphParams, ContextGraph } from '../../../server/src/features/contextGraph';
 import { resolvePath } from '../workspace';
-import * as path from 'path';
 
 interface DitaMapStructureArgs {
     mapUri: string;
@@ -43,21 +42,6 @@ export function handleDitaMapStructure(
 function formatAsTree(graph: ContextGraph): string {
     const lines: string[] = [];
     lines.push(`Map: ${graph.rootMap.title} (${graph.topics.length} topics)`);
-
-    function renderNode(node: MapNode | TopicRefNode, indent: number): void {
-        const prefix = '  '.repeat(indent);
-        if ('href' in node) {
-            const topicRef = node as TopicRefNode;
-            lines.push(`${prefix}[?] ${topicRef.href}${topicRef.title ? ` — ${topicRef.title}` : ''}`);
-        } else {
-            const mapNode = node as MapNode;
-            const childCount = mapNode.children.length;
-            lines.push(`${prefix}[map] ${mapNode.title || path.basename(mapNode.uri)} (${childCount} children)`);
-            for (const child of mapNode.children) {
-                renderNode(child, indent + 1);
-            }
-        }
-    }
 
     // Render topic nodes from ContextGraph
     for (const topic of graph.topics) {
