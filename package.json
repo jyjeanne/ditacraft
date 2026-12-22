@@ -1238,6 +1238,7 @@
     "@types/sinon": "^22.0.2",
     "@types/vscode": "^1.125.0",
     "@types/yauzl": "^3.4.0",
+    "@typescript/native": "npm:typescript@^7.1.2",
     "@vscode/test-electron": "^4.0.0",
     "@vscode/vsce": "^4.1.1",
     "c8": "^12.0.0",
@@ -1257,7 +1258,7 @@
     "prosemirror-transform": "^1.13.0",
     "prosemirror-view": "^1.44.4",
     "sinon": "^22.1.0",
-    "typescript": "^7.1.2",
+    "typescript": "npm:@typescript/typescript6@^6.0.2",
     "typescript-eslint": "^8.76.0"
   },
   "dependencies": {
