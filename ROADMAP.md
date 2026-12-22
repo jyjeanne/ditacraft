@@ -2,7 +2,7 @@
 
 This document outlines the planned features, improvements, and future direction for DITA Craft. It's designed to help users and contributors understand where the project is heading and find opportunities to contribute.
 
-## Current Status (v0.12.0)
+## Current Status (v0.12.1)
 
 DITA Craft is a production-ready VS Code extension for DITA editing and publishing with the following complete features. The **visual preview** and the **visual editor** (Milestone 8 below) shipped in v0.10.0.
 
@@ -189,7 +189,11 @@ DITA Craft is a production-ready VS Code extension for DITA editing and publishi
 | **Visual Editor: Cursor and Scroll Sync with the Text Editor** | Complete | 100% |
 | **Properties View (visual and text editor)** | Complete | 100% |
 
-### Recent Changes (v0.12.0)
+### Recent Changes (v0.12.1)
+
+**Maintenance:** updated dependencies (`vscode-languageclient` 12, `@anthropic-ai/sdk` 1.23, `openai` 7.79, ProseMirror), type checking on TypeScript 7 for the client, the server, the MCP server and the webviews, and steadier integration tests on macOS. No feature or setting changes.
+
+### Previous Changes (v0.12.0)
 
 **DITA-OT from VS Code:**
 
@@ -931,8 +935,9 @@ Have ideas for features not listed here? We'd love to hear from you!
 | v0.10.3 | Maintenance release: DITA-OT parity checks on every platform | Released |
 | v0.10.4 | Maintenance release: subject scheme maps without a DOCTYPE, no known vulnerability in the dependencies | Released |
 | v0.11.0 | DITA 1.3 conformance: key scopes, reference severities and content references as the standard and DITA-OT 4.3.5, conformance test book and statement | Released |
-| v0.12.0 | DITA-OT from VS Code: install DITA-OT, list, install and uninstall plugins; DITA-OT from deep folders on Windows | **Current** |
+| v0.12.0 | DITA-OT from VS Code: install DITA-OT, list, install and uninstall plugins; DITA-OT from deep folders on Windows | Released |
+| v0.12.1 | Maintenance release: dependency updates, type checking on TypeScript 7 | **Current** |
 
 ---
 
-*Last updated: November 2026 (v0.12.0: DITA-OT install and plugin management)*
+*Last updated: December 2026 (v0.12.1: maintenance release)*
